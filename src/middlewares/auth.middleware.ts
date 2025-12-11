@@ -9,7 +9,6 @@ declare global {
     }
   }
 }
-
 const secret = new TextEncoder().encode(process.env.JWT_SECRET);
 
 export async function authMiddleware(req: Request, res: Response, next: NextFunction) {

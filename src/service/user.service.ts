@@ -65,3 +65,21 @@ export async function loginUser(email:string , password:string){
     return { user , token};
     
 }
+
+export async function getCurrentUser(userId:string){
+    const user = await prisma.user.findUnique({
+        where:{id:userId},
+        select:{
+            id:true,
+            email:true,
+            name:true,
+            createdAt:true,
+        }
+    })
+
+    if(!user){
+        throw new Error("user not found");
+    }
+
+    return user;
+}
